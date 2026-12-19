@@ -1,0 +1,328 @@
+NSN TEXTILES AND COLLECTIONS
+BILLING + REWARDS DESKTOP · FIRST COUNTER BUILD
+Windows 10/11, x64. No app subscription, credit quota or license key.
+Independent software; not a Vyapar installation or a Vyapar clone.
+
+START
+1. Download and Extract All on Windows. Keep the entire folder together.
+2. Double-click NSN Billing and Rewards.exe. Create a private owner
+   password if this is your first launch. No separate Python installation.
+3. Start with “Use separate Wi-Fi test mode” on the login screen. It uses
+   a separate test database. Do not enter real customer details.
+4. The old NSN Rewards app/database is unchanged. Owner > Import Rewards
+   history from backup can copy existing customer and claimed-stamp history
+   into a fresh combined business file, if you explicitly choose the backup.
+5. The executable is not code-signed. If your organization blocks it, ask
+   the PC administrator to review the ZIP. Do not disable Windows protection.
+
+CHECKOUT TEST
+1. Items > Add variant. Set SKU TEST-K-M, barcode 90000001, price 2500,
+   size M / colour Navy. Receive a few pieces into stock.
+2. QR / NFC > Start phone access. Confirm the shown IP is the Windows
+   machine's private Wi-Fi IPv4. Phone and PC need the same trusted network.
+   Windows network profile and Firewall permission should both be Private.
+3. New bill (Payment / Save is above the item list) > mobile 9000000001 (fictional test record), confirm the number,
+   scan or type TEST-K-M, then Payment / Save. For a paid test choose 2500
+   and confirm receiving the fictional payment.
+4. The bill is saved before printing and stock drops once. Use Save PDF
+   or Print Bill. The eligible bill QR is at the bottom, above/near the footer.
+   “Show Rewards QR” is a convenience for scanning from the screen.
+5. Scan with your phone; enter a fictional name, same test phone number and
+   a non-trivial six-digit test PIN. Welcome 2/2 is separate from rewards.
+   Purchase reward should reach 1/6. The same QR must not add another stamp.
+6. Type the same phone on a second bill: the registered name should appear.
+7. Use Invoice History to see saved bills, reprint, and record a partial
+   or late payment. A due invoice gets no QR until it is paid in full.
+
+PRINTING
+Receipt setup chooses 58 or 80 mm, Helvetica/Times/Courier, font size, optional
+fields and footer. Default thank-you text: Thank you for visiting.
+Select “Send to default PDF printer” once your printer and PDF app are
+configured. Windows sends the PDF to its default print handler. If it cannot
+accept the job, use Save PDF and print in your PDF app at Actual size.
+A saved bill never depends on a successful print. Set the printer's actual
+58/80 mm paper size, disable shrink-to-fit if it makes QR too small, and test
+your paper and phone before real use. No physical printer test was performed.
+Bill QR expires after 15 minutes and requires the shop phone server and Wi-Fi.
+In production, phones must trust the shop HTTPS certificate. Never forward
+the port to the public internet. HTTP exists only in dummy test mode.
+Coupon campaigns and item offers are off unless configured by the owner.
+For selected SKUs use percent, Buy 1 Get 1 or Buy 2 Get 2. Buy/Get gives
+the cheaper eligible units free. An owner must review a Buy/Get bundle
+return; automated partial promoted-bundle returns are not implemented.
+
+DATA & REPORTS
+The separate app stores each business in the Windows user's local app data.
+A bill is recorded immediately with its timestamp. Reports > Daily totals
+takes any date. The optional read-only mobile owner summary requires trusted
+shop HTTPS and the owner password; it exposes totals, not customer lists.
+Reports > Open local sales file shows the continuously refreshed same CSV.
+Each bill has a permanent row sequence; later payments update its existing
+row. No mobile numbers, names or PINs go into the CSV. Close CSV in Excel if
+Windows blocks an update, then reopen from the app. SQLite remains authoritative.
+Nothing is sent to Google Sheets. Live external sync is not implemented.
+Use Owner > Save database backup to a private drive. Restore a copy to a new
+business file without changing the current one. Don't share DB backups.
+
+ENCRYPTED PORTABLE BACKUP (MANUAL)
+In the updated app, Owner > Save encrypted backup creates a .nsnbak file.
+Choose a new filename on a separate private drive or cloud-synced folder.
+The app reads the file back, but cannot confirm that cloud sync finished.
+Check the provider and keep multiple dated copies away from this computer.
+Use a separate 14-128 character passphrase; keep it safely apart from the
+device and backup. A lost passphrase cannot be recovered. Back up regularly:
+this is not live sync, and changes after the snapshot are not included.
+The encrypted snapshot is limited to 12 MB. If it is too large, use the
+unencrypted database backup above and protect that file separately.
+To recover, open the updated app on another PC, sign in as owner, choose
+Owner > Restore encrypted backup, select the file, enter its passphrase
+and choose a new business key. Sign out, select that key and use the
+restored owner password. Current data is not overwritten or merged.
+Sessions and hosted connection settings are excluded; reconnect integrations.
+Test recovery on a separate business file before relying on a backup.
+The Windows encryption and full recovery flow still require real-PC testing.
+
+
+LOCAL FEATURES AND LIVE INTEGRATIONS
+Included: POS billing, purchase and size/colour stock, retail/wholesale and
+party rates, credit limits, bulk CSV updates, order/challan drafts and merge,
+return/refund records, coupon and selected-item offers, owner/staff logins,
+manual WhatsApp drafts with permission, rewards, fixed assets, bank CSV
+reconciliation, local ledger and reports. Separate firms use separate data.
+Government filing, live E-way bill generation, compliant GST/TDS/TCS
+invoices, multi-device write/cloud sync and automatic outbound WhatsApp are
+not enabled or verified. Operations has local tax review notes and CA draft
+exports only. Receipts are marked NOT A GST TAX INVOICE. Consult your accountant
+before using this build for live statutory billing. Do not enter bank logins,
+WhatsApp passwords, or government credentials. No integration was activated.
+Keep using your current invoicing method until your setup and tax tests pass.
+
+v1.0.2 RECEIPT UPDATE
+Reprint existing payments from Bills to use the new logo, border and
+item table. The original sale is not rewritten. Switch on QR / NFC first.
+If an eligible, unclaimed bill QR has expired, Owner can use Refresh
+expired Rewards QR on its receipt instead of creating another bill.
+
+v1.0.3 ITEM COUPON UPDATE
+Offers > Selected items > New offer. Give the offer a name and optional
+public code, e.g. DRESS10. Choose percent, 10, minimum quantity 1, and the
+eligible SKUs separated by commas. Set minimum cart amount and expiry
+days, check Enable this offer, then save. Code is reusable within the
+active campaign; a next-bill coupon remains one-time and private.
+Under New bill, scan items. Only campaigns matching item, quantity and
+minimum bill are listed. Choose Matching offers… > Use selected offer,
+or enter the public code in Coupon. The discount is shown at payment;
+nothing is applied merely by scanning. One offer or coupon per bill.
+
+v1.0.4 DESKTOP DESIGN TEMPLATES
+The counter screens now use a coloured navigation rail on the left and a
+separate tinted workspace on the right. Receipt setup > App theme… lets
+you preview Navy & Sand, Forest & Copper, Wine & Rose, Dark Slate or pick
+custom sidebar/workspace/accent colours. Apply and save to keep the choice
+for this business file. The printed receipt stays thermal black and white.
+
+v1.0.5 OFFER PICKER AND CUSTOMER RECEIPTS
+Matching offers… now has Apply selected offer above the list. Select a
+row, click Apply, or double-click the row. The counter shows discount and
+payable before the separate payment confirmation. Applied campaign codes
+stay internal and are absent from the receipt/PDF, including reprints.
+Previously saved bills, stock and offers are unchanged.
+
+v1.0.6 CUSTOMER LOYALTY CARD THEMES
+Owner > Customer card themes… has NSN Classic plus nine original
+reference-inspired presets. You can edit card text, logo, five colours,
+border, typeface, stamp shape and the symbol. Preview customer card opens
+sample cards on this computer without publishing any customer data.
+Save for customers publishes the design for new cards. A customer's
+first card keeps the entire design assigned when they join. Future cards
+keep the design assigned when their first purchase stamp is earned.
+A completed card remains in the original design when showing its reward.
+Under Stamp rules, set 1–24 purchase stamps and 0–12 welcome stamps.
+Pending cards retain their original purchase target. Welcome changes are
+for new members only. Existing bill and stock files are preserved.
+Keep a backup before updating. Close the old app, extract the new ZIP to
+a fresh folder, and open the new version in the same test/live mode and
+business file you used before.
+In the card designer choose a PNG logo (up to 1.5 MB and 1,600 pixels
+per side) to use it across the Windows header, new customer cards and
+thermal receipts. The receipt converts the PNG to black and white.
+Existing loyalty cards keep their saved logo as part of their design.
+
+v1.0.7 OWNER REWARD RULES, MARGIN & CARD ARTWORK
+In Owner > Customer card themes, each preset has different editable
+surface artwork. Choose a preset and tweak Surface artwork, colours,
+logo, border and text. Preview customer card shows sample stages before
+Save for customers applies the design to new cards.
+
+Under Stamp rules, the current scheme stays as-is unless you explicitly
+use Apply reward rules. Try 8-stamp example loads 8 total stamps and 2
+stamps on a customer's first eligible paid bill (seven qualifying visits
+for their first gift). Later cards start at one per visit unless the
+owner selects the first-bill bonus on every card. The one-card layout uses
+four slots per row without a separate welcome section. Try the example,
+set your actual costs, and use Preview margin before applying it.
+The margin is only an estimate under the numbers entered, not a forecast.
+Save for customers changes card design only. Apply reward rules changes
+the rule settings for new cards; the bill minimum applies at new checkout.
+Existing earned stamps, locked artwork/targets and earned gift limits
+are not rewritten. Use the same business file and test/live mode after
+updating. Prove the flow on a real phone in your test mode before rollout.
+Choose Filled stamp artwork > logo to use your shop logo in each earned
+stamp slot. New theme presets default to logo stamps. Empty slots show
+only their numbers. Preview shows empty, first paid bill and full cards.
+
+v1.0.8 FULL-SIZE LOGO STAMPS
+Filled slots now use nearly all the space in each theme's shape. The logo
+keeps its original proportions. Owner > Customer card themes > Theme & logo
+has Logo size inside stamp: full or inset. This is a visual sizing change,
+not a change to stamp counts, rules, bill records, or the source logo.
+Choose a theme preset to load its matching card layout and artwork.
+Card layout can also be changed separately. Existing saved layouts are
+not replaced just by updating; choose a preset and preview it first.
+
+v1.0.9 THIRTEEN REFERENCE DESIGNS
+In Owner > Customer card themes, presets numbered 01 through 13 are the
+13 new designs adapted from the reference photos: eight individual cards
+and the five from the composite. Physical front/back designs are shown as
+stacked parts on the phone. Existing layouts remain selectable below them.
+Each reference preset applies its own colours, typography treatment,
+stamps and proportions. Select it again or use Reset styling to preset to
+load its settings. Choose original or theme ink under Reference colours &
+ink; the built-in fox is transparent, with no added cream/white box. A
+transparent PNG works best for logos you upload yourself.
+Edit the shop details and labels under Card text. No phone, hours, or tax
+numbers are assumed. Preview all three card stages and save the design when
+ready. The stamp rules and billing records aren't changed by this update.
+
+v1.1.0 MOBILE-DATA REWARDS (OFF UNTIL CONNECTED)
+Billing, stock, customer records and the stamp ledger stay on this laptop.
+The mobile phone uses a public HTTPS link for the rewards pages only.
+The HTTPS tunnel handles request traffic, including the rewards sign-in
+and claim flow; the app does not upload the shop database. The laptop,
+Windows app, internet, and tunnel must stay running for customers to open
+the link. This update does not publish anything by itself.
+
+TEST WITH FICTIONAL DATA FIRST (no domain or purchase needed):
+1. Sign in as owner in the separate Wi-Fi test mode. Its database is
+   isolated even though the phone can use mobile data for this test.
+2. Use Cloudflare's Quick Tunnel instructions at:
+   https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/
+   Point the tunnel to http://127.0.0.1:8781. The terminal will give a
+   temporary https://...trycloudflare.com address. It works only while
+   the tunnel program remains open.
+3. In QR / NFC > Mobile-data rewards setup, paste that address and click
+   Start listener, then Verify HTTPS link. Do not forward the port or
+   change the Windows firewall. Check that verification succeeds.
+4. Create or reprint an eligible fictional paid receipt. Turn off Wi-Fi
+   on your phone, open the QR with mobile data, and confirm the stamp.
+   Try the same QR again; it must not award a second time.
+
+LIVE SETUP (do not use a temporary test link):
+Use a stable public HTTPS hostname with a Cloudflare named tunnel or
+equivalent authenticated outbound setup. A full website is not needed;
+use a hostname such as rewards.example.com under a domain you control.
+Your domain provider may charge to register a domain if you don't have one.
+Cloudflare routing instructions:
+https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/routing-to-tunnel/
+Route just that hostname to http://127.0.0.1:8781. In Shop mode, verify it
+before using it on a paid receipt. Keep reservation of the hostname and
+tunnel credentials private. Do not expose any port on the router, owner
+reports, staff access, or other apps. Use mobile-data test mode to check
+the end-to-end path before putting genuine customer activity through it.
+
+v1.2.0 INDEPENDENT HOSTED REWARDS
+Hosted Rewards setup is an optional mode for customers to claim previously registered
+receipt QRs even while Windows is off. The rewards server is a separate deployment:
+see HOSTED-REWARDS.txt. It's not switched on or published automatically.
+The designer shows a single 8-slot example in the sample preview if saved rules still
+use the legacy split layout. Stamp rules > Try 8-stamp example > Apply reward rules
+switches future live cards; the preview by itself does not change any rules.
+
+v1.2.1 OWNER DASHBOARD, ONLINE CLAIM REFRESH AND BULK ITEMS
+Sign in as owner to see the Dashboard first: daily sales, actual payments/
+refunds, recorded expenses, and estimated profit (hidden if costs are
+missing). Choose Today, 7 days, 30 days or enter an IST date range.
+Bulk items lets the owner preview then save item/price CSV updates without
+bypassing stock transactions. Bills > Cancel remaining bill uses an audited
+return; the original invoice is retained.
+
+When Hosted Rewards is connected, the Windows app checks recent claims at
+sign-in and Customers > Refresh checks again. Open Online stamp claims
+to see the bill and claim time. It lists successful claims only, caches
+the last good result if offline and never awards a second stamp.
+Update the companion Hosted Rewards service from this same ZIP before
+using this feature. On existing hosted deployments the claim journal
+backfills from the existing ledger without changing customer balances.
+
+See BUSINESS-FEATURES.txt for the Gold checklist comparison and remaining
+integration gaps. This release does not activate public hosting, tax filing
+or WhatsApp messaging automatically. No NSN subscription is added.
+
+v1.3.0 INTEGRATION SETUP
+Owner > GST drafts prepares local e-Invoice and e-Way review documents.
+It does not register with the government or make a POS receipt into a GST
+tax invoice. See GST-SETUP.txt.
+Owner > Auto WhatsApp connects an approved Meta number/templates only
+after you explicitly start a live session. No automatic start, no sending
+in Test mode, and no messages were sent as part of the update. See
+WHATSAPP-SETUP.txt for consent requirements and activation.
+Owner > Device handover transfers an encrypted snapshot into a new business
+file. It is not simultaneous multi-counter sync. See DEVICE-HANDOVER.txt.
+Hosted Rewards and device handover require a real configured HTTPS server.
+No business service was activated, and no external subscription was bought.
+
+v1.3.1 HOSTED QR → WHATSAPP REWARDS LIST
+The Hosted paid-receipt enrollment page displays a suggested tick, but it
+is not permission by itself. A new member who actively chooses “Yes, send
+me WhatsApp Rewards reminders” while the box is selected is added. The
+normal button says “Continue without WhatsApp”. Both paths allow the stamp.
+Returning members keep their previous choice; they can change it any time
+under WhatsApp preferences on their card. It does not authorize offers.
+
+Windows: WhatsApp > WhatsApp Rewards list shows consented customers.
+Refresh fetches opted-in and opted-out changes from an updated hosted service.
+It matches opaque IDs to phone numbers on the shop computer. The online
+manual chat button checks the current permission before opening WhatsApp.
+This does not add phone contacts, create broadcast lists, or enable automatic
+sending. No WhatsApp chat opens in Test Mode. Existing local reminders are
+kept separate; hosted selections do not automatically enter the legacy
+reminder sender. To use the hosted flow, update and deploy the companion
+Rewards server using HOSTED-REWARDS.txt. Do not use real data for initial tests.
+
+v1.3.2 OFFER ITEM PICKER
+Offers > New offer (or Edit) > Choose eligible items… lists active items
+from inventory. Search by name, size, colour, SKU or barcode. Click the
+checkbox column or select a row and press Space. Selections stay checked
+when changing search or page. Use selected items puts them on the draft;
+Save promotion is a separate action. Old offer selections are carried over
+if the item is still active. No manual comma-separated SKU entry is needed.
+
+Buy/Get help: for Buy 1 Get 1, enter buy quantity 1 and free units 1.
+Scan both eligible pieces into the cart. The cheaper eligible piece is
+free. For Buy 2 Get 2, enter 2 and 2 and scan four eligible pieces. Items
+not selected for the offer never receive the Buy/Get discount.
+The Buy 1 Get 1 and Buy 2 Get 2 buttons fill in the quantities in the offer
+draft. They do not activate or save an offer. Select the items, enable and
+save the offer, then choose it in the sale (or use its public coupon code).
+
+v1.3.3 BUY/GET RECEIPTS
+The printed receipt and preview show the paid items first, then a distinct
+FREE PIECES - BUY/GET section. A mixed POS line is split on the receipt if
+some but not all pieces are free. It is not split again in the stored bill
+or stock ledger. Prior Buy/Get receipts can be reprinted with the new
+layout if the invoice saved original offer details. No sale or coupon is
+created automatically.
+
+v1.3.4 NAMED BUY/GET DISCOUNT
+Supersedes the v1.3.3 Free Pieces receipt layout. Buy/Get receipts show
+both items at their original amounts first, then ITEMS SUBTOTAL, then
+BUY/GET DISCOUNT with the discounted dress name, quantity and negative
+amount. Example: ₹1,200 + ₹900 - ₹900 = ₹1,200. Stored bills, payments,
+inventory and existing offer rules are unchanged. Reprint to use the
+new format on previously saved Buy/Get bills.
+
+v1.3.6 PRODUCT BARCODES
+See BARCODE-LABELS.txt. New SKU/variant: leave Barcode blank to generate a
+stable code automatically. Items > select rows > Print Barcodes. Preview
+black-and-white labels with the code printed below 1D bars; save a true-size vector PDF to print
+through your installed Windows driver. Barcode (1D) and QR (2D) supported.

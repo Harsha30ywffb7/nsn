@@ -1,0 +1,61 @@
+NSN BILLING + REWARDS — GST & TRANSPORT DRAFTS
+============================================
+
+Status: local preparation and checks, not filing. The app does not generate
+an IRN, statutory QR, AckNo, e-Way Bill number, invoice on the GST portal or
+return. No credentials, government requests or third-party transmissions.
+It does not change POS invoices, accounting, tax settings or inventory.
+
+OWNER WORKFLOW
+1. Open owner > GST drafts. Start a blank worksheet, or enter a saved POS
+   reference and Load items. POS loading copies line descriptions/quantities
+   and shows POS values marked review_only. It intentionally leaves the
+   statutory invoice number, HSN, UQC, taxable unit prices, discounts,
+   GST rate and verified final invoice total blank. A paid POS receipt is
+   not automatically a tax invoice.
+2. Fill the worksheet using the existing accountant-checked source invoice
+   and applicable line rates. Amounts are rupees (not paise); use decimal
+   numbers or quoted decimals without commas. Use a two-digit state code,
+   date YYYY-MM-DD and correct registered supplier/buyer details. Review
+   actual supply type, registration, HSN/UQC, tax rate and place of supply.
+   For the limited supported case only, set confirmed_standard_goods true.
+3. Choose e-Invoice (B2B) or e-Way Bill (road). e-Way requires route distance
+   in km and a vehicle number; use URP in buyer.gstin only if applicable.
+   Enter the transporter document number/date together if applicable.
+4. Validate compares the calculated total with the reviewed source total,
+   checks GSTIN shape/check digit and separates IGST from CGST/SGST.
+   A local pass does not mean a valid registration or portal acceptance.
+5. Save worksheet allows edits later. Export review JSON creates a local
+   *.draft.json file in the selected IRP/NIC payload shape; never upload
+   without accountant review and validation in the official utility.
+   Keep these files private because they may contain invoice details.
+
+LIMITS
+- Standard forward-charge domestic supply of goods, no bill-to/ship-to
+  split, address exceptions, reverse charge, SEZ, exports, RSP-based
+  valuation, special/cess calculations, deemed exports, debit or credit
+  notes, tax on service lines, and no post-discount adjustments or separate
+  round-off. Unregistered buyers are excluded from e-Invoice drafts.
+- INR discounts are line-level. Tax is computed from confirmed rates and
+  taxable values using two-decimal line rounding; it cannot choose a rate
+  or determine when either system applies. Pincode-to-state, GSTIN status,
+  HSN/Unit masters, distance, reporting windows, and provider acceptance
+  must be confirmed outside this local module.
+- Standard outward road e-Way draft does not cover other transport modes,
+  consignor/consignee edge cases, Part A or B updates, or consolidated EWB.
+- No live GSP/IRP/NIC credentials, endpoint approval, sandbox verification
+  or provider request-signing implementation is configured. Live traffic
+  would require separate sandbox onboarding, accountant authorization and
+  provider-specific authentication, secure storage and response validation.
+  No generic "send" button is provided.
+
+OFFICIAL REFERENCES
+- Notified e-Invoice schema (GSTN IRIS IRP):
+  https://einvoice6.gst.gov.in/content/notified-e-invoice-schema/
+- Validation rules (GSTN IRIS IRP):
+  https://einvoice6.gst.gov.in/content/validation-rules-for-e-invoicing-that-you-must-take-care-to-avoid-errors/
+- NIC e-Way Bill generate API v1.03 payload:
+  https://docs.ewaybillgst.gov.in/apidocs/version1.03/generate-eway-bill.html
+- NIC e-Way Bill onboarding:
+  https://docs.ewaybillgst.gov.in/apidocs/on-boarding-process.html
+- Official GST portal: https://www.gst.gov.in/

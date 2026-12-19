@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PORT=8080 NSN_REWARDS_DB=/data/rewards.sqlite3
+RUN mkdir /data && chown 10001:10001 /data
+COPY hosted_rewards.py hosted_optins.py device_vault.py device_crypto.py app.py store.py qrencoder.py reward_design.py reward_rules.py card_references.py fox.png ./
+USER 10001:10001
+EXPOSE 8080
+CMD ["python", "hosted_rewards.py"]

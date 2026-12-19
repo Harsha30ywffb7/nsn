@@ -1,0 +1,32 @@
+NSN BILLING + REWARDS v1.3.6: PRODUCT BARCODES
+==============================================
+1. Sign in as owner > Items > Add variant. Enter SKU, item name, size and
+   colour. Leave Barcode blank to generate a stable local stock code.
+   Existing and manually entered barcodes are preserved unless you
+   deliberately type a different code. Existing blank-barcode rows can
+   still scan by their SKU and get a new code if saved as a variant.
+2. Each distinct variant needs its own SKU. Print one or more copies for
+   its units; copies have the same code. Scanning it again in New sale
+   increases its quantity, subject to available stock. Scan codes are
+   for this shop's system, not assigned EAN/UPC/GTIN numbers.
+3. In Items Ctrl-click separate rows (Shift-click for a range), then click
+   Print Barcodes. Pick 1D Code 128 or 2D QR and copies per product. Choose
+   matching physical sticker size (50 x 25 mm default; also 38 x 25,
+   60 x 30 or 75 x 35 mm). Code 128 prints the exact code centered below black bars on white.
+   QR prints only the code symbol. No name, price, logo or border. Preview any selected row.
+4. Click Save labels PDF, or Open PDF to print. In the Windows PDF viewer
+   press Ctrl+P; select the installed label printer, matching label size
+   in its driver and Actual size / 100%. Turn off Fit to page. Set the
+   appropriate gap/label media and calibrate in the printer driver where
+   applicable. Print one sticker first and scan into New sale.
+   Example: ten selected products x one copy = ten PDF pages/stickers.
+   Receipt-roll mode and label-roll mode are separate.
+5. Short automatic numeric codes work with Code 128-capable 1D or 2D
+   scanners. QR needs a 2D scanner. A long/manual code may require a
+   larger sticker or QR; the app will not squeeze bars too small.
+
+Physical printer, actual label roll and USB handheld verification must be
+done on the shop's Windows PC. The app previews and generates a PDF; it
+does not auto-send a printer job behind your back. Updating the app
+continues to use the existing local data location if you use the same
+Windows user. Back up the existing app data before upgrading.

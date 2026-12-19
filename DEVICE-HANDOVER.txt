@@ -1,0 +1,26 @@
+NSN Device handover — safe one-counter-at-a-time transfer, not live merging.
+
+Under the owner account, Device handover uploads an encrypted SQLite snapshot
+to the latest NSN hosted server. Use a separate test server for test data.
+A private connection key grants access to the storage endpoints. Enter a
+different backup passphrase (minimum 14 characters) in the local app only.
+The app encrypts snapshots on the counter with AES-256-GCM; the passphrase
+is not sent to the service, and a lost passphrase is not recoverable.
+Before applying to real records, try it on both of your Windows computers
+with fictional data. The automated tests cover encryption, tamper/wrong
+passphrase rejection, stale-write refusal, and local restore; the exact
+native Windows window and Windows CNG path were not run on a real PC here.
+
+On the first machine: use a shared slot name, publish and note its revision.
+On the receiving machine: enter the same hosted HTTPS URL, key, slot and
+passphrase; restore into a new business file. Your old business file is
+never overwritten. Select the new file on sign-in. Use the restored owner
+password. Temporary sessions and the online Rewards connection key are
+omitted. Reconnect the original Rewards host and re-enable any other
+integrations only after confirming the new counter.
+Stop writing bills/stock on the old computer before using the new copy.
+This tool does not merge bills from simultaneous counters.
+
+A deployed updated service and persistent storage are required. Host size,
+retention and traffic limits still apply. The server keeps up to three
+encrypted revisions for each slot; this is not an unlimited backup store.

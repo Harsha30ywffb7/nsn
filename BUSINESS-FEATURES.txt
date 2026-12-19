@@ -1,0 +1,71 @@
+NSN Billing + Rewards v1.2.1 | Business feature comparison
+Compared with the Gold checklist from the six screenshots supplied in chat
+and Vyapar's published desktop plan features:
+https://vyaparapp.in/free/barcode-billing-software
+https://vyaparapp.in/free/invoicing-software/e-invoicing
+Names and plan contents differ between Vyapar desktop, mobile and industry
+pages. This list concerns the actual workflows, not the plan's price.
+The NSN app uses original code. No Vyapar subscription, license key, app
+credit, or paywall is needed for its local features.
+
+01  Sales counter: New bill / Bills. Local sales, barcode entry, payment
+    modes, balances, offers, returns, receipt PDF and reprint. A physical
+    printer/scanner still needs a shop test. No payment gateway assumed.
+02  Items and prices: Items / Reports. Variant size and colour, barcode,
+    stock movements, low stock, batch/serial and custom fields, wholesale
+    and retail rates, party rates and credit limits. Bulk items imports CSV
+    metadata/prices and previews first; quantities/valuation still go
+    through stock transactions rather than the CSV.
+03  Orders and challans: Orders. Draft, archive/restore and combine
+    suitable open customer drafts into one bill. These are local drafts,
+    not tax-approved delivery challans.
+04  Bill changes and recovery: Bills can record a return or cancel all
+    remaining pieces with an audit trail; original invoices are not
+    deleted. Orders can restore archived drafts. Owner can back up/
+    restore a separate business copy. This is not universal undo or
+    recovery of arbitrary deleted records.
+05  Business files: Owner creates separate local businesses; their test
+    and shop databases stay separate. No automatic multi-device stock,
+    billing or accounting sync. Hosted Rewards is not multi-device POS.
+06  Accounts: Accounts and Reports provide recorded expenses, assets,
+    manual ledger journals, trial/balance sheet, profit/loss, bank
+    reconciliation, audit history, daily/bill/party reports, due bills.
+    Review and reconcile reports before filing or production accounting.
+07  Owner Dashboard: daily sales after discounts and returns, payments
+    less refunds, operating expenses recorded and tracked profit.
+    Today / 7 days / 30 days / date range. Dates in IST.
+    Profit is shown as unavailable where cost is missing. An estimate does
+    not include expenses that have not yet been entered by the owner.
+08  Rewards: eligibility, one-time receipt QR, owner rules, original card
+    themes and gift redemption. Customers > Refresh pulls successfully
+    completed online claims when the compatible hosted service is connected;
+    it does not duplicate earned stamps or expose raw phone numbers to
+    the hosted feed. Local billing continues if hosted claims cannot refresh.
+09  Owner alerts and reminders: Operations provides transaction changes,
+    due bills, service reminders, consent and WhatsApp drafts you can
+    review and send manually. Automatic WhatsApp delivery/live messaging
+    provider and outbound owner notifications are not configured.
+10  Tax: Operations has local CA-review notes/exports, including a
+    draft e-way export. There is no live e-Invoice/e-Way filing, compliant
+    production GST invoicing, GSTR submission, or automated TDS/TCS/ITC
+    posting. Those need a separate validated integration and shop/CA setup.
+11  If comparing beyond the supplied Gold screenshots: online storefront,
+    OCR purchase capture, manufacturing, multi-location stock transfers,
+    weighing-scale/payment integrations and bulk outreach are not included
+    in this Windows release as production features. Publisher listings
+    place several of these in other plans. Do not assume feature parity.
+12  Hosted Rewards still requires an external server and verified HTTPS.
+    The deployed service needs the matching hosted_reward code for claim
+    refresh. The Cloudflare Workers/D1 free-tier alternative is not
+    deployed or included; changing the hosting implementation is separate.
+
+v1.3.0 updates to earlier gaps:
+- GST drafts now prepares locally validated tax worksheets and IRP/e-Way
+  review data, not valid statutory invoices or submission.
+- Auto WhatsApp supports a disabled-by-default Meta Cloud API workflow for
+  opted-in local reminders. Meta account, template approval and explicit
+  owner activation are required; hosted Rewards followups are separate.
+- Device handover supports encrypted revision snapshots through an updated
+  hosted server; simultaneous cross-device editing is still not supported.
+- No hosted service was deployed. Free Cloudflare Worker/D1 support still
+  needs a port; the supplied container uses a persistent SQLite volume.

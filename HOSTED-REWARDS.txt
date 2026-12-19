@@ -1,0 +1,39 @@
+NSN v1.2.0 | Laptop-off rewards | Setup handoff
+
+This package has a Windows counter and a separate standalone Python Rewards origin.
+Nothing is published merely by extracting it. No host, domain, or account was purchased.
+
+Deploy the service only on an always-on host you control. Its external address must use
+HTTPS. Set NSN_REWARDS_HOST to its external hostname (no scheme), NSN_REWARDS_KEY to a
+random 64-lowercase-hex-character secret, and NSN_REWARDS_MODE to test or shop. Do not
+email or paste the key into a chat; set it privately in the host's secret settings and in
+the Windows owner's Hosted Rewards setup screen. Preserve it with your backups; it is used
+to derive the opaque card identifiers. The platform must pass the external Host header
+and terminate TLS securely. Do not expose the HTTP origin directly.
+Use Dockerfile.hosted-rewards with this folder as the build context, or run hosted_rewards.py
+behind the host's trusted HTTPS gateway. Mount a persistent writable volume at /data
+(uid 10001 for the container); configure the host to keep the service running and back it up.
+Do not use ephemeral storage, or a sleeping development preview, for customer accounts.
+The host stores the rewards ledger, a pseudonymous account identifier and hashed PIN.
+Customer-entered phone digits transit the HTTPS service for sign-in but are not stored in
+its database. The shop never sends raw numbers, bill lines, sale amounts, stock or names
+when issuing a QR. The published card branding and rules are stored online.
+
+First validate a dedicated test deployment using the app's separate test database.
+In QR / NFC > Hosted Rewards setup, paste the HTTPS URL and private key, then connect.
+Create a qualifying fictional paid receipt. The public QR is printed only after the
+service confirms the registration. Close the Windows app. On the phone, disconnect
+shop Wi-Fi and scan the receipt on mobile data. Enter the same fictional phone number
+that was confirmed during checkout, set a test PIN and claim. The first bill fills two
+positions if you explicitly applied the 8-slot example. Scan the same receipt again;
+it must not award a second stamp. Test and shop deployments must be separate.
+
+Existing local cards are not migrated or merged. The online service owns online stamp
+counts and gift limits. Find online card / redeem gift consults the hosted ledger.
+Use Publish saved card design and rules to update settings for future online cards.
+A hosted QR expires after 14 days. If a new bill cannot be registered because the shop
+has no connection, billing still saves locally; reopen its receipt to retry. If a hosted
+bill must be returned, the counter checks/revokes the unused QR before committing the
+return. If its stamp is already claimed, the counter flags it for staff review.
+Before real use, verify the actual hosted URL, privacy notice, durable backups, laptop-off
+flow, reward lookup/redemption and returns. Then connect a separate live deployment.

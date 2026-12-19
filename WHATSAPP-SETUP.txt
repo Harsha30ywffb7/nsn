@@ -1,0 +1,54 @@
+NSN Billing + Rewards • Optional WhatsApp automation
+===================================================
+By default no automatic WhatsApp messages are sent. Installing the app does
+not sign up for Meta, connect an account, or start charges. The Wi-Fi Test
+database cannot send. The owner must review and explicitly start an owner
+session, and can stop at any time. Only runs while that owner session is
+open; stopping cannot unsend a request already in flight.
+
+1. Separately set up Meta WhatsApp Business Platform / Cloud API with a
+   verified sender as Meta requires. Obtain your Phone Number ID (different
+   from the phone number itself), supported Graph API version, and a token
+   authorized for whatsapp_business_messaging on that sender. Follow Meta’s
+   instructions on access and billing. Do not send the token in a chat.
+2. Make the following distinct, positional, BODY-only templates in Meta.
+   Names are your choice, language and variable order must match exactly.
+   Wait for Meta approval, and verify your account’s applicable category,
+   opt-in rules, pricing and limits. Do not use unsupported headers, button
+   parameters, named parameters, images or media with this module.
+     Payment due: {{1}} bill reference, {{2}} current INR balance.
+     Service reminder: {{1}} due date.
+     Reward progress: {{1}} current stamp milestone, {{2}} target stamps,
+                      {{3}} remaining stamps.
+     Reward gift: {{1}} gift value cap in INR.
+   Choose only the templates you actually need. Blank names are disabled.
+3. Ask for the customer’s specific permission. In Owner operations,
+   separately record WhatsApp payment or service opt-in, then schedule the
+   due item. Rewards uses the customer's optional rewards WhatsApp consent.
+   Revoke it as soon as requested, including replies or requests received
+   outside the app. No consent is inferred from making a sale.
+4. In WhatsApp automation, enter the approved template details and token
+   privately. The token is retained in memory only during the owner session,
+   not in the app database/backups/configuration or logs. An optional
+   NSN_WHATSAPP_TOKEN environment variable is also accepted if you already
+   manage secrets securely. Don't store tokens in BAT files or screenshots.
+5. Preview counts. Only due items created/scheduled within the last 24h
+   qualify; an unpaid bill needs a scheduled payment reminder. A source
+   can send at most once. Local limits include one attempt per recipient per
+   rolling day, 45 seconds between attempts, and your 1–25 attempt daily cap.
+   Start explicitly after reviewing cost and recipients. Do not send the same
+   reminder manually while it is queued for or handled by automation.
+6. Review the local outbox. “Accepted” means Meta returned a message ID,
+   not proof of delivery. Rejected, interrupted or uncertain sends never
+   retry automatically. The app pauses on sending errors. Check Meta or
+   contact the customer before any manual follow-up so you do not duplicate
+   messages or incur duplicate charges. No webhook-based delivery receipts
+   or inbound STOP replies are processed here.
+
+No live sender, token, messages or fees were used to test the app. Verify
+your real account and approved template setup before enabling automation.
+
+Official references:
+https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/
+https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/message_templates/
+https://business.whatsapp.com/policy
