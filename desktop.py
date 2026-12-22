@@ -46,7 +46,7 @@ class Desk(sales.ShopPages,base.Desk):
 
     def refresh_brand(self):
         title=self.cfg('brand')
-        self.root.title(title+" • Billing + Rewards v1.3.6")
+        self.root.title(title+" • Billing + Rewards v1.3.7")
         if hasattr(self,'banner_title') and self.banner_title.winfo_exists():
             self.banner_title.configure(text=title)
             self.top_shop_logo=brand_logo.thumbnail(self.root,self.cfg('logo'),40)

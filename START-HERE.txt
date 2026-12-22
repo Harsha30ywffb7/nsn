@@ -326,3 +326,5 @@ See BARCODE-LABELS.txt. New SKU/variant: leave Barcode blank to generate a
 stable code automatically. Items > select rows > Print Barcodes. Preview
 black-and-white labels with the code printed below 1D bars; save a true-size vector PDF to print
 through your installed Windows driver. Barcode (1D) and QR (2D) supported.
+
+v1.3.7: New sale accepts Enter, keypad Enter and Tab after trimming Barcode/SKU input. Fast complete 12-digit 98... bursts submit after idle; slow/manual input still requires a key. Repeated scans merge quantity and stock changes only when the bill is saved.

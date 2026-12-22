@@ -10,6 +10,7 @@ import hosted_sync
 import consent_sync
 import offer_picker
 import pos, counter, receipt, ledger_bridge as bridge, store as st, coupon, campaign, theme, brand_logo, receipt_printer
+from scan_input import add_to_cart, normalize_scan, ScannerBurst
 
 DEFAULT={
  "receipt_footer":"Thank you for visiting", "receipt_fields":"size,color,discount,method",
@@ -190,6 +191,8 @@ class ShopPages:
         offerline=ttk.Frame(p);offerline.pack(fill="x",pady=(2,1))
         tree=self.table(p,("SKU","Item / variant","Qty","Rate ₹","Discount ₹","Total ₹"),(95,205,49,85,87,96))
         cart={};applied=tk.StringVar(value="");total=tk.StringVar(value="Total ₹0.00")
+        status=tk.StringVar()
+        ttk.Label(bar,textvariable=status,foreground="#176b35").pack(side="left",padx=8)
         def total_paise():return sum(x['qty']*x['price']-x['discount'] for x in cart.values())
         def refresh():
             tree.delete(*tree.get_children())
@@ -198,17 +201,28 @@ class ShopPages:
             preview_offer()
             refresh_offers()
         def add(item):
-            sk=item['sku'];n=checkqty(qty.get());old=cart.get(sk)
-            if n+(old['qty'] if old else 0)>item['stock']:raise st.Problem("Not enough stock for this size or color.")
-            if old:old['qty']+=n
-            else:
-                with closing(self.db()) as db:price=pos.item_price(db,sk,mobile.get().strip() or None,tier.get())
-                cart[sk]=dict(sku=sk,qty=n,price=price,discount=0,name=" / ".join(i for i in (item['name'],item['size'],item['color']) if i))
+            n=checkqty(qty.get())
+            with closing(self.db()) as db:price=pos.item_price(db,item['sku'],mobile.get().strip() or None,tier.get())
+            line=add_to_cart(cart,item,price,n)
             scan.set("");qty.set("1");refresh();inp.focus_set()
+            status.set(f"Added {item['name']} · {item['sku']} · quantity {line['qty']}")
         def addscan(e=None):
-            with closing(self.db()) as db:item=pos.find_item(db,scan.get())
+            value=normalize_scan(scan.get())
+            if not value:return "break"
+            burst.reset()
+            with closing(self.db()) as db:item=pos.find_item(db,value)
             if not item:raise st.Problem("No barcode or SKU found. Search items or add stock first.")
             add(item)
+            return "break"
+        def burst_submit(value):
+            if scan.get()==value:addscan()
+        burst=ScannerBurst(burst_submit)
+        def detect(*_):
+            value=scan.get(); now=int(time.monotonic()*1000)
+            if burst.character(value,now) and burst.pending is None:
+                burst.pending=True
+                self.root.after(250,lambda:(setattr(burst,'pending',None),burst.idle(scan.get())))
+        scan.trace_add("write",detect)
         def picker():
             q=self.n_prompt("Find product","Enter part of the item name, barcode or SKU:",scan.get())
             if q is None:return
@@ -324,7 +338,8 @@ class ShopPages:
             ttk.Button(f,text="Save bill and payment",command=finish).pack(pady=9)
         for title,fn in (("Scan / add",addscan),("Find item",picker)):
             ttk.Button(bar,text=title,command=fn).pack(side="left",padx=3)
-        inp.bind('<Return>',addscan)
+        inp.bind('<Return>',addscan);inp.bind('<KP_Enter>',addscan);inp.bind('<Tab>',addscan)
+        inp.bind('<FocusOut>',lambda e:burst.reset())
         ttk.Button(lead,text="Payment / Save",style="Primary.TButton",command=checkout).pack(side="left",padx=(0,12))
         ttk.Label(lead,textvariable=total,style="Title.TLabel").pack(side='left')
         ttk.Label(lead,textvariable=applied).pack(side='left',padx=8)
@@ -337,6 +352,7 @@ class ShopPages:
             refresh()
         tier.trace_add("write",reprice)
         inp.focus_set()
+        p._barcode_input=inp
     def reprint(self,sale,send=False):
         self.refresh_sales_mirror()
         row=self.one("SELECT * FROM counter_bills WHERE ref=?",(sale["ref"],))

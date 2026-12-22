@@ -25,6 +25,8 @@ NSN BILLING + REWARDS v1.3.6: PRODUCT BARCODES
    scanners. QR needs a 2D scanner. A long/manual code may require a
    larger sticker or QR; the app will not squeeze bars too small.
 
+6. New sale accepts Enter, keypad Enter and Tab after trimming input. Fast complete 12-digit 98... bursts submit after idle. Save scan-test PNG is lossless and does not alter the PDF or inventory.
+
 Physical printer, actual label roll and USB handheld verification must be
 done on the shop's Windows PC. The app previews and generates a PDF; it
 does not auto-send a printer job behind your back. Updating the app

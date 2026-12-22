@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 from qrencoder import QRCode, QRErrorCorrectLevel
 import pos
+import struct, zlib
 
 DPI=203
 DOT_TO_PT=72/DPI
@@ -118,6 +119,21 @@ def pdf_bytes(labels):
 def write_pdf(path,labels):
     Path(path).write_bytes(pdf_bytes(labels))
 
+def scan_test_png(path, label, scale=4):
+    """Write a lossless integer-scaled black/white PNG for scanner testing."""
+    scale=max(1,int(scale)); w,h=label.w*scale,label.h*scale
+    rows=[]
+    for y in range(h):
+        row=bytearray([0]); sy=y//scale; bits=bytearray([255])*w
+        for x0,y0,rw,rh in label.rects:
+            if y0<=sy<y0+rh:
+                a=x0*scale; b=(x0+rw)*scale; bits[a:b]=b'\0'*(b-a)
+        row.extend(bits);rows.append(bytes(row))
+    raw=b''.join(rows)
+    def chunk(kind,data): return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
+    png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,0,0,0,0))+chunk(b'IDAT',zlib.compress(raw,9))+chunk(b'IEND',b'')
+    Path(path).write_bytes(png)
+
 
 def send_labels(labels,printer):
     """Submit a PDF to an installed label printer; keep Windows files for its asynchronous handler."""
@@ -208,11 +224,11 @@ def show(desk,items):
             status.set(str(e));return
         cw=max(preview_canvas.winfo_width(),80)
         ch=max(preview_canvas.winfo_height(),80)
-        scale=min((cw-18)/label.w,(ch-18)/label.h)
+        scale=max(1,int(min((cw-18)/label.w,(ch-18)/label.h)))
         left=(cw-label.w*scale)/2;top=(ch-label.h*scale)/2
         preview_canvas.create_rectangle(left,top,left+label.w*scale,top+label.h*scale,fill="white",outline="")
         for x,y,w,h in label.rects:
-            preview_canvas.create_rectangle(left+x*scale,top+y*scale,left+(x+w)*scale,top+(y+h)*scale,fill="black",outline="")
+            preview_canvas.create_rectangle(int(left+x*scale),int(top+y*scale),int(left+(x+w)*scale),int(top+(y+h)*scale),fill="black",outline="")
         if label.caption:
             preview_canvas.create_text(
                 cw/2,top+(label.h-TEXT_BASELINE_DOTS+2)*scale,
@@ -246,7 +262,13 @@ def show(desk,items):
             status.set(f"{len(labels)} labels saved. In the PDF viewer press Ctrl+P; check paper size and 100%.")
         else:
             status.set(f"{len(labels)} labels saved. No physical print job was sent.")
+    def save_scan_test():
+        chosen=listing.selection(); i=int(chosen[0]) if chosen else 0
+        label=make_label(items[i],paper.get(),fmt.get())
+        path=filedialog.asksaveasfilename(parent=win,initialfile="barcode-scan-test.png",defaultextension=".png",filetypes=[("PNG","*.png")])
+        if path: scan_test_png(path,label); status.set(f"Lossless scan-test PNG saved for {label.code}.")
     ttk.Button(controls,text="Save labels PDF…",command=save).pack(side="left",padx=(0,6))
+    ttk.Button(controls,text="Save scan-test PNG",command=save_scan_test).pack(side="left",padx=6)
     ttk.Button(controls,text="Open PDF to print…",command=lambda:save(True)).pack(side="left")
     ttk.Button(controls,text="Print labels",command=print_labels).pack(side="left",padx=6)
     ttk.Button(controls,text="Close",command=win.destroy).pack(side="right")

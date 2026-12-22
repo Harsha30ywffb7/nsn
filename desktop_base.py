@@ -198,6 +198,8 @@ class Desk:
             t=book.nametowidget(book.select())
             for key,b in nav.items():b.configure(style="NavSelected.TButton" if key==str(t) else "Nav.TButton")
             if book.tab(t,'text')=='New bill' and t.winfo_children():
+                field=getattr(t,'_barcode_input',None)
+                if field and field.winfo_exists(): field.focus_set()
                 return  # Keep an unsaved in-memory cart when changing tabs.
             for w in t.winfo_children():w.destroy()
             callbacks[str(t)](t)
